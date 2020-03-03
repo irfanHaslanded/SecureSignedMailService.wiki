@@ -25,7 +25,7 @@ We shall use C++, CMake, GTest and openssl to do this.
    * show-sent-msgs - show all messages that were sent.
 
 ## Example:
-`
+```shell
 gandalf $ ./ssms
 Welcome to secure signed mail service. Type help to get started
 > help
@@ -45,6 +45,6 @@ User gollum not found.
 frodo> logout
 > signup gollum
 
-`
+```
 
    
