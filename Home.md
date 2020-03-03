@@ -12,14 +12,39 @@ We shall use C++, CMake, GTest and openssl to do this.
     bool logout();
     
 2. Cli.h // provides a user interface using commandline with following commands
-   a. help- shows how to use this application
-   b. signup
-   c. login
-   d. logout
-   e. delete-account
-   f. show-users - list all users of app
-   g. send-msg - send a secure message to specified user
-   h. read-inbox - read all incoming messages.
+   * help- shows how to use this application
+   * verify-app - verfies the signature of the app
+   * signup
+   * login
+   ### below options are available when logged in
+   * logout
+   * delete-account
+   * show-users - list all users of app
+   * send-msg - send a secure message to specified user
+   * read-inbox - read all incoming messages.
+   * show-sent-msgs - show all messages that were sent.
 
+## Example:
+`
+gandalf $ ./ssms
+Welcome to secure signed mail service. Type help to get started
+> help
+verify-app - Verify the digital signature of the app
+signup     - create a new user
+...
+> signup frodo
+Enter password: 
+Confirm password:
+frodo signed up for ssms!
+> login frodo
+Enter password: 
+Invalid username or password
+Enter password:
+frodo> send-msg gollum "We need to destroy the ring."
+User gollum not found.
+frodo> logout
+> signup gollum
+
+`
 
    
